@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 
-export default function WatchModel({ modelPath }) {
+export default function WatchModel({ modelPath,scale=1 }) {
   const meshRef = useRef();
 
   // Load the 3D GLTF/GLB model from the public folder
@@ -19,7 +19,7 @@ export default function WatchModel({ modelPath }) {
     <primitive 
       ref={meshRef} 
       object={scene.clone()} 
-      scale={1.5} 
+      scale={scale} 
       position={[0, 0, 0]} 
     />
   );
@@ -27,5 +27,5 @@ export default function WatchModel({ modelPath }) {
 
 // Preload models for smoother transitions between slides
 useGLTF.preload('/models/watch1.glb');
-useGLTF.preload('/models/watch1.glb');
+useGLTF.preload('/models/watch2.glb');
 useGLTF.preload('/models/watch1.glb');
